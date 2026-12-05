@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.TopApps" parent="android:Theme.DeviceDefault.DayNight" />
+    <color name="ic_background">#1E2A3A</color>
+</resources>
