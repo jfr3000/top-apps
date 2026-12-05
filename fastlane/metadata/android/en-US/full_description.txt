@@ -1,0 +1,12 @@
+Top Apps is a home screen widget that shows the apps you actually use most, as a plain icon grid. It is the "frequently used" row you may know from the Pixel Launcher, for launchers that do not have one, such as Nova or Lawnchair.
+
+How it ranks: foreground time and launch count over the last 1, 7 or 14 days. An app only moves up when it clearly beats its neighbour, so the grid does not shuffle on every refresh.
+
+Features:
+- Resize the widget; the number of columns and rows that fit decides how many icons show.
+- Pin apps to fixed slots at the front.
+- Exclude apps you do not want to see. Launchers, Settings and System UI are excluded by default.
+- Labels on or off, adjustable icon size.
+- Refreshes every 30 minutes and whenever you open the app.
+
+Privacy: the app needs the usage access permission to read how often apps were used. All of this stays on your phone. No internet permission, no analytics, no ads.

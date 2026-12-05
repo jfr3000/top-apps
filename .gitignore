@@ -6,3 +6,6 @@ local.properties
 .kotlin/
 CLAUDE.md
 STATUS.md
+keystore.properties
+*.jks
+*.keystore

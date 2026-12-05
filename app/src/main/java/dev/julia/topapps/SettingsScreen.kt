@@ -1,6 +1,7 @@
 package dev.julia.topapps
 
 import android.text.format.DateUtils
+import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -46,14 +47,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class PickerKind(val title: String) {
-    Pinned("Pinned apps"),
-    Excluded("Excluded apps"),
+private enum class PickerKind(@StringRes val title: Int) {
+    Pinned(R.string.pinned_apps),
+    Excluded(R.string.excluded_apps),
 }
 
 private class AppRow(val app: LaunchableApp, val label: String)
@@ -119,7 +122,7 @@ private fun MainSettings(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Top Apps", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
             Card(
                 colors = CardDefaults.cardColors(
@@ -129,19 +132,19 @@ private fun MainSettings(
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        if (usageGranted) "Usage access: granted" else "Usage access: not granted",
+                        stringResource(if (usageGranted) R.string.usage_access_granted else R.string.usage_access_missing),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     if (!usageGranted) {
-                        Text("Needed to rank apps by how much you use them.")
+                        Text(stringResource(R.string.usage_access_why))
                     }
                     Button(onClick = { ctx.startActivity(UsageAccess.settingsIntent(ctx)) }) {
-                        Text(if (usageGranted) "Open usage access settings" else "Grant usage access")
+                        Text(stringResource(if (usageGranted) R.string.usage_access_open else R.string.usage_access_grant))
                     }
                 }
             }
 
-            Section("Time window") {
+            Section(stringResource(R.string.section_window)) {
                 val options = listOf(1, 7, 14)
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     options.forEachIndexed { i, days ->
@@ -149,21 +152,18 @@ private fun MainSettings(
                             selected = settings.windowDays == days,
                             onClick = { change { it.copy(windowDays = days) } },
                             shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                        ) { Text(if (days == 1) "1 day" else "$days days") }
+                        ) { Text(pluralStringResource(R.plurals.window_days, days, days)) }
                     }
                 }
-                Text(
-                    "Android only keeps detailed usage events for roughly a week, so 14 days may effectively cover less.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                Text(stringResource(R.string.window_note), style = MaterialTheme.typography.bodySmall)
             }
 
-            Section("Appearance") {
+            Section(stringResource(R.string.section_appearance)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Show labels")
+                    Text(stringResource(R.string.show_labels))
                     Switch(settings.showLabels, { v -> change { it.copy(showLabels = v) } })
                 }
-                Text("Icon size: ${iconSize.toInt()} dp")
+                Text(stringResource(R.string.icon_size, iconSize.toInt()))
                 Slider(
                     value = iconSize,
                     onValueChange = { iconSize = it },
@@ -173,22 +173,24 @@ private fun MainSettings(
                 )
             }
 
-            Section("Apps") {
+            Section(stringResource(R.string.section_apps)) {
                 ListItem(
-                    headlineContent = { Text("Pinned apps") },
-                    supportingContent = { Text("${settings.pinned.size} pinned, always shown first") },
+                    headlineContent = { Text(stringResource(R.string.pinned_apps)) },
+                    supportingContent = {
+                        Text(pluralStringResource(R.plurals.pinned_summary, settings.pinned.size, settings.pinned.size))
+                    },
                     modifier = Modifier.clickable { onOpenPicker(PickerKind.Pinned) },
                 )
                 ListItem(
-                    headlineContent = { Text("Excluded apps") },
+                    headlineContent = { Text(stringResource(R.string.excluded_apps)) },
                     supportingContent = {
-                        Text("${settings.excluded.size} excluded, plus launchers, Settings, System UI and this app")
+                        Text(pluralStringResource(R.plurals.excluded_summary, settings.excluded.size, settings.excluded.size))
                     },
                     modifier = Modifier.clickable { onOpenPicker(PickerKind.Excluded) },
                 )
             }
 
-            Section("Widget") {
+            Section(stringResource(R.string.section_widget)) {
                 OutlinedButton(
                     enabled = !refreshing,
                     onClick = {
@@ -198,10 +200,10 @@ private fun MainSettings(
                             refreshing = false
                         }
                     },
-                ) { Text(if (refreshing) "Refreshing…" else "Refresh now") }
+                ) { Text(stringResource(if (refreshing) R.string.refreshing else R.string.refresh_now)) }
                 Text(
-                    if (ranking.refreshedAt == 0L) "Not refreshed yet"
-                    else "Last refreshed ${DateUtils.getRelativeTimeSpanString(ranking.refreshedAt)}",
+                    if (ranking.refreshedAt == 0L) stringResource(R.string.not_refreshed)
+                    else stringResource(R.string.last_refreshed, DateUtils.getRelativeTimeSpanString(ranking.refreshedAt)),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -245,8 +247,8 @@ private fun AppPicker(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(kind.title) },
-                navigationIcon = { TextButton(onClick = onClose) { Text("Done") } },
+                title = { Text(stringResource(kind.title)) },
+                navigationIcon = { TextButton(onClick = onClose) { Text(stringResource(R.string.done)) } },
             )
         },
     ) { padding ->
@@ -254,7 +256,7 @@ private fun AppPicker(
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                label = { Text("Search") },
+                label = { Text(stringResource(R.string.search)) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -267,7 +269,10 @@ private fun AppPicker(
                     ListItem(
                         headlineContent = { Text(row.label) },
                         supportingContent = {
-                            Text(if (kind == PickerKind.Pinned && order >= 0) "#${order + 1} · $pkg" else pkg)
+                            Text(
+                                if (kind == PickerKind.Pinned && order >= 0) stringResource(R.string.pinned_position, order + 1, pkg)
+                                else pkg,
+                            )
                         },
                         leadingContent = { AppIcon(row.app) },
                         trailingContent = { Checkbox(checked = pkg in selected, onCheckedChange = null) },

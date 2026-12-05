@@ -1,0 +1,12 @@
+Top Apps ist ein Homescreen-Widget, das die Apps zeigt, die du wirklich am meisten nutzt, als schlichtes Icon-Raster. Es ist die Zeile mit den "häufig genutzten Apps" vom Pixel Launcher für Launcher, die so etwas nicht haben, etwa Nova oder Lawnchair.
+
+So wird sortiert: Nutzungsdauer im Vordergrund und Anzahl der Starts über die letzten 1, 7 oder 14 Tage. Eine App rückt nur nach vorn, wenn sie ihren Nachbarn deutlich schlägt, damit das Raster nicht bei jeder Aktualisierung durcheinandergerät.
+
+Funktionen:
+- Widget frei skalierbar; wie viele Spalten und Zeilen hineinpassen, bestimmt die Anzahl der Icons.
+- Apps auf feste Plätze vorn anpinnen.
+- Apps ausschließen, die du nicht sehen willst. Launcher, Einstellungen und System-UI sind standardmäßig ausgeschlossen.
+- Namen ein- oder ausblenden, Icon-Größe einstellbar.
+- Aktualisiert sich alle 30 Minuten und bei jedem Öffnen der App.
+
+Datenschutz: Die App braucht die Berechtigung "Nutzungszugriff", um zu lesen, wie oft Apps verwendet wurden. Alles bleibt auf deinem Handy. Keine Internet-Berechtigung, keine Analyse, keine Werbung.

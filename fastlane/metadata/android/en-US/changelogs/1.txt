@@ -1,0 +1,1 @@
+First release: most-used apps as a widget, pin and exclude apps, English and German.

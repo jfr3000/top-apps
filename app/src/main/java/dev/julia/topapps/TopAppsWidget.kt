@@ -106,9 +106,12 @@ class TopAppsWidgetReceiver : GlanceAppWidgetReceiver() {
 private fun Content(data: WidgetData) {
     val ctx = LocalContext.current
     when {
-        !data.granted -> Placeholder("Tap to grant usage access", actionStartActivity(UsageAccess.settingsIntent(ctx)))
+        !data.granted -> Placeholder(
+            ctx.getString(R.string.widget_grant_access),
+            actionStartActivity(UsageAccess.settingsIntent(ctx)),
+        )
         data.cells.isEmpty() -> Placeholder(
-            "No usage data yet",
+            ctx.getString(R.string.widget_no_data),
             actionStartActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)),
         )
         else -> Grid(data)

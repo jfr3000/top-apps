@@ -1,0 +1,1 @@
+Erste Version: meistgenutzte Apps als Widget, Apps anpinnen und ausschließen, Deutsch und Englisch.

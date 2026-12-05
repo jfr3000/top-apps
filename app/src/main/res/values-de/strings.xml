@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Top Apps</string>
+    <string name="widget_description">Deine meistgenutzten Apps als Icon-Raster</string>
+
+    <!-- Widget placeholders -->
+    <string name="widget_grant_access">Tippen, um Nutzungszugriff zu erlauben</string>
+    <string name="widget_no_data">Noch keine Nutzungsdaten</string>
+
+    <!-- Settings: usage access -->
+    <string name="usage_access_granted">Nutzungszugriff: erlaubt</string>
+    <string name="usage_access_missing">Nutzungszugriff: nicht erlaubt</string>
+    <string name="usage_access_why">Nötig, um Apps danach zu sortieren, wie viel du sie nutzt.</string>
+    <string name="usage_access_open">Einstellungen für Nutzungszugriff öffnen</string>
+    <string name="usage_access_grant">Nutzungszugriff erlauben</string>
+
+    <!-- Settings: time window -->
+    <string name="section_window">Zeitraum</string>
+    <plurals name="window_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <string name="window_note">Android speichert detaillierte Nutzungsdaten nur etwa eine Woche lang, 14 Tage decken also womöglich weniger ab.</string>
+
+    <!-- Settings: appearance -->
+    <string name="section_appearance">Darstellung</string>
+    <string name="show_labels">Namen anzeigen</string>
+    <string name="icon_size">Icon-Größe: %d dp</string>
+
+    <!-- Settings: apps -->
+    <string name="section_apps">Apps</string>
+    <string name="pinned_apps">Angepinnte Apps</string>
+    <plurals name="pinned_summary">
+        <item quantity="one">%d angepinnt, immer zuerst</item>
+        <item quantity="other">%d angepinnt, immer zuerst</item>
+    </plurals>
+    <string name="excluded_apps">Ausgeschlossene Apps</string>
+    <plurals name="excluded_summary">
+        <item quantity="one">%d ausgeschlossen, dazu Launcher, Einstellungen, System-UI und diese App</item>
+        <item quantity="other">%d ausgeschlossen, dazu Launcher, Einstellungen, System-UI und diese App</item>
+    </plurals>
+
+    <!-- Settings: widget -->
+    <string name="section_widget">Widget</string>
+    <string name="refresh_now">Jetzt aktualisieren</string>
+    <string name="refreshing">Aktualisiere…</string>
+    <string name="not_refreshed">Noch nicht aktualisiert</string>
+    <string name="last_refreshed">Zuletzt aktualisiert %s</string>
+
+    <!-- App picker -->
+    <string name="done">Fertig</string>
+    <string name="search">Suchen</string>
+    <string name="pinned_position">#%1$d · %2$s</string>
+</resources>

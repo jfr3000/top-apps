@@ -1,4 +1,53 @@
 <resources>
     <string name="app_name">Top Apps</string>
     <string name="widget_description">Your most-used apps as an icon grid</string>
+
+    <!-- Widget placeholders -->
+    <string name="widget_grant_access">Tap to grant usage access</string>
+    <string name="widget_no_data">No usage data yet</string>
+
+    <!-- Settings: usage access -->
+    <string name="usage_access_granted">Usage access: granted</string>
+    <string name="usage_access_missing">Usage access: not granted</string>
+    <string name="usage_access_why">Needed to rank apps by how much you use them.</string>
+    <string name="usage_access_open">Open usage access settings</string>
+    <string name="usage_access_grant">Grant usage access</string>
+
+    <!-- Settings: time window -->
+    <string name="section_window">Time window</string>
+    <plurals name="window_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="window_note">Android only keeps detailed usage events for roughly a week, so 14 days may effectively cover less.</string>
+
+    <!-- Settings: appearance -->
+    <string name="section_appearance">Appearance</string>
+    <string name="show_labels">Show labels</string>
+    <string name="icon_size">Icon size: %d dp</string>
+
+    <!-- Settings: apps -->
+    <string name="section_apps">Apps</string>
+    <string name="pinned_apps">Pinned apps</string>
+    <plurals name="pinned_summary">
+        <item quantity="one">%d pinned, always shown first</item>
+        <item quantity="other">%d pinned, always shown first</item>
+    </plurals>
+    <string name="excluded_apps">Excluded apps</string>
+    <plurals name="excluded_summary">
+        <item quantity="one">%d excluded, plus launchers, Settings, System UI and this app</item>
+        <item quantity="other">%d excluded, plus launchers, Settings, System UI and this app</item>
+    </plurals>
+
+    <!-- Settings: widget -->
+    <string name="section_widget">Widget</string>
+    <string name="refresh_now">Refresh now</string>
+    <string name="refreshing">Refreshing…</string>
+    <string name="not_refreshed">Not refreshed yet</string>
+    <string name="last_refreshed">Last refreshed %s</string>
+
+    <!-- App picker -->
+    <string name="done">Done</string>
+    <string name="search">Search</string>
+    <string name="pinned_position">#%1$d · %2$s</string>
 </resources>
