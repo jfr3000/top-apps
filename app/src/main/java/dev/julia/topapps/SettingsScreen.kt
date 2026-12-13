@@ -61,6 +61,13 @@ private enum class PickerKind(@StringRes val title: Int) {
 
 private class AppRow(val app: LaunchableApp, val label: String)
 
+private val Stability.label: Int
+    @StringRes get() = when (this) {
+        Stability.LOW -> R.string.stability_low
+        Stability.MEDIUM -> R.string.stability_medium
+        Stability.HIGH -> R.string.stability_high
+    }
+
 @Composable
 fun SettingsScreen(usageGranted: Boolean) {
     var picker by remember { mutableStateOf<PickerKind?>(null) }
@@ -156,6 +163,20 @@ private fun MainSettings(
                     }
                 }
                 Text(stringResource(R.string.window_note), style = MaterialTheme.typography.bodySmall)
+            }
+
+            Section(stringResource(R.string.section_stability)) {
+                val levels = Stability.entries
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    levels.forEachIndexed { i, level ->
+                        SegmentedButton(
+                            selected = settings.stability == level,
+                            onClick = { change { it.copy(stability = level) } },
+                            shape = SegmentedButtonDefaults.itemShape(i, levels.size),
+                        ) { Text(stringResource(level.label)) }
+                    }
+                }
+                Text(stringResource(R.string.stability_note), style = MaterialTheme.typography.bodySmall)
             }
 
             Section(stringResource(R.string.section_appearance)) {

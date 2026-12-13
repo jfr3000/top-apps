@@ -21,6 +21,13 @@
     </plurals>
     <string name="window_note">Android only keeps detailed usage events for roughly a week, so 14 days may effectively cover less.</string>
 
+    <!-- Settings: stability -->
+    <string name="section_stability">Stability</string>
+    <string name="stability_low">Low</string>
+    <string name="stability_medium">Medium</string>
+    <string name="stability_high">High</string>
+    <string name="stability_note">How clearly an app must beat its neighbour before it moves up. Higher keeps the grid calmer, lower follows your week more closely.</string>
+
     <!-- Settings: appearance -->
     <string name="section_appearance">Appearance</string>
     <string name="show_labels">Show labels</string>

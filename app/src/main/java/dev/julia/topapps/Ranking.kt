@@ -10,15 +10,26 @@ object RankingConfig {
     const val WEIGHT_MINUTES = 1.0
     const val WEIGHT_LAUNCHES = 2.0
 
-    /** An app only moves above its neighbour if its score exceeds theirs by this ratio plus the absolute margin. */
-    const val MOVE_MARGIN_RATIO = 0.25
-    const val MOVE_MARGIN_ABS = 3.0
-
     /** How many ranked (non-pinned) apps are kept around for the widget to pick from. */
     const val MAX_RANKED = 40
 
     /** Activity switches inside one app within this gap are not counted as a new launch. */
     const val RELAUNCH_GAP_MS = 3_000L
+}
+
+/**
+ * How much better an app has to score than its neighbour before it moves past it:
+ * `score > neighbour * (1 + ratio) + abs`. Higher means the grid changes less often.
+ */
+enum class Stability(val ratio: Double, val abs: Double) {
+    LOW(0.15, 2.0),
+    MEDIUM(0.4, 6.0),
+    HIGH(0.8, 12.0);
+
+    companion object {
+        val DEFAULT = MEDIUM
+        fun parse(name: String?): Stability = entries.firstOrNull { it.name == name } ?: DEFAULT
+    }
 }
 
 data class UsageScore(val pkg: String, val minutes: Double, val launches: Int, val lastUsed: Long) {
@@ -82,10 +93,15 @@ object UsageRanker {
     }
 
     /**
-     * Ranks [eligible] packages, but keeps the [previous] order unless an app beats its neighbour by a
-     * meaningful margin, so icons don't jump around on every refresh.
+     * Ranks [eligible] packages, but keeps the [previous] order unless an app beats its neighbour by the
+     * margin [stability] defines, so icons don't jump around on every refresh.
      */
-    fun rank(scores: Map<String, UsageScore>, eligible: Set<String>, previous: List<String>): List<String> {
+    fun rank(
+        scores: Map<String, UsageScore>,
+        eligible: Set<String>,
+        previous: List<String>,
+        stability: Stability = Stability.DEFAULT,
+    ): List<String> {
         val fresh = scores.values
             .filter { it.pkg in eligible && it.score > 0 }
             .sortedWith(compareByDescending<UsageScore> { it.score }.thenByDescending { it.lastUsed })
@@ -98,7 +114,7 @@ object UsageRanker {
         fun beats(a: String, b: String): Boolean {
             val sa = byPkg.getValue(a).score
             val sb = byPkg.getValue(b).score
-            return sa > sb * (1 + RankingConfig.MOVE_MARGIN_RATIO) + RankingConfig.MOVE_MARGIN_ABS
+            return sa > sb * (1 + stability.ratio) + stability.abs
         }
 
         for (i in 1 until order.size) {

@@ -20,6 +20,7 @@ data class AppSettings(
     val windowDays: Int = 7,
     val showLabels: Boolean = true,
     val iconSizeDp: Int = 48,
+    val stability: Stability = Stability.DEFAULT,
     /** Package names, in the order they appear in the widget. */
     val pinned: List<String> = emptyList(),
     /** User-managed excludes, on top of the built-in ones (see [AppCatalog.defaultExcluded]). */
@@ -50,6 +51,7 @@ class SettingsRepo(context: Context) {
             p[WINDOW] = n.windowDays
             p[LABELS] = n.showLabels
             p[ICON] = n.iconSizeDp
+            p[STABILITY] = n.stability.name
             p[PINNED] = n.pinned.joinToString("\n")
             p[EXCLUDED] = n.excluded
         }
@@ -67,6 +69,7 @@ class SettingsRepo(context: Context) {
         windowDays = this[WINDOW] ?: 7,
         showLabels = this[LABELS] ?: true,
         iconSizeDp = this[ICON] ?: 48,
+        stability = Stability.parse(this[STABILITY]),
         pinned = this[PINNED].names(),
         excluded = this[EXCLUDED] ?: emptySet(),
     )
@@ -77,6 +80,7 @@ class SettingsRepo(context: Context) {
         val WINDOW = intPreferencesKey("window_days")
         val LABELS = booleanPreferencesKey("show_labels")
         val ICON = intPreferencesKey("icon_size_dp")
+        val STABILITY = stringPreferencesKey("stability")
         val PINNED = stringPreferencesKey("pinned")
         val EXCLUDED = stringSetPreferencesKey("excluded")
         val RANKED = stringPreferencesKey("ranked")

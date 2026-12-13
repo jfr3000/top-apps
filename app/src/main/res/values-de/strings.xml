@@ -21,6 +21,13 @@
     </plurals>
     <string name="window_note">Android speichert detaillierte Nutzungsdaten nur etwa eine Woche lang, 14 Tage decken also womöglich weniger ab.</string>
 
+    <!-- Settings: stability -->
+    <string name="section_stability">Beständigkeit</string>
+    <string name="stability_low">Niedrig</string>
+    <string name="stability_medium">Mittel</string>
+    <string name="stability_high">Hoch</string>
+    <string name="stability_note">Wie deutlich eine App ihren Nachbarn schlagen muss, bevor sie nach vorn rückt. Höher hält das Raster ruhiger, niedriger folgt deiner Woche enger.</string>
+
     <!-- Settings: appearance -->
     <string name="section_appearance">Darstellung</string>
     <string name="show_labels">Namen anzeigen</string>

@@ -6,7 +6,7 @@ Lawnchair, ...). Kotlin, Jetpack Glance widget, Compose settings screen. English
 
 - Ranks apps by foreground time and launch count over the last 1, 7 or 14 days.
 - Resize the widget; the columns and rows that fit decide how many icons show.
-- Pin apps to fixed slots, exclude apps you do not want, labels on or off, icon size.
+- Pin apps to fixed slots, exclude apps you do not want, stability of the order, labels on or off, icon size.
 - Refreshes every 30 minutes and whenever you open the app.
 
 ## Privacy
@@ -72,8 +72,9 @@ tagged `v<versionName>`. The `fastlane/metadata` folder is the F-Droid and IzzyO
 - **Ranking** (`Ranking.kt`): foreground minutes and launch count from `UsageStatsManager.queryEvents`
   over the chosen window. `score = minutes * WEIGHT_MINUTES + launches * WEIGHT_LAUNCHES`; edit
   `RankingConfig` to tweak. Ties go to the most recently used app.
-- **Stable order**: the previous order is kept unless an app beats its neighbour by
-  `MOVE_MARGIN_RATIO` (25%) plus `MOVE_MARGIN_ABS`, so icons don't shuffle on every refresh.
+- **Stable order**: the previous order is kept unless an app beats its neighbour by a margin, so
+  icons don't shuffle on every refresh. The **Stability** setting picks the margin (`Stability` in
+  `Ranking.kt`): low 15% + 2, medium 40% + 6 (default), high 80% + 12 score points.
 - **Excluded by default**: this app, every installed launcher, Settings, System UI and anything
   without a launcher activity. Add your own on top in the app. Pinned apps always come first, in the
   order you pinned them, even if excluded or unused.

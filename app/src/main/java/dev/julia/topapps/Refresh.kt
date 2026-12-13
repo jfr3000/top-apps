@@ -36,7 +36,7 @@ object Refresher {
                 val launchable = AppCatalog.launchable(ctx).map { it.packageName }.toSet()
                 val pinned = settings.pinned.filter { it in launchable }
                 val eligible = launchable - AppCatalog.defaultExcluded(ctx) - settings.excluded - pinned.toSet()
-                val ranked = UsageRanker.rank(scores, eligible, previous)
+                val ranked = UsageRanker.rank(scores, eligible, previous, settings.stability)
                 RankingState(ranked, pinned + ranked, System.currentTimeMillis())
             }
             repo.saveRanking(state)
