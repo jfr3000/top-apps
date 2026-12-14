@@ -87,7 +87,8 @@ tagged `v<versionName>`. The `fastlane/metadata` folder is the F-Droid and IzzyO
   explicit-component launcher intent through the launcher-granted PendingIntent, which is allowed
   on Android 14+.
 - **Languages**: all UI text lives in `res/values/strings.xml` (English) and `res/values-de/strings.xml`
-  (German). Add a `values-<lang>` folder for another language.
+  (German). Add a `values-<lang>` folder for another language; translations are very welcome as pull
+  requests.
 
 ## License
 
