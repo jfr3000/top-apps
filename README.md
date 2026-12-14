@@ -17,7 +17,7 @@ stored in the app's private storage only.
 
 ## Install
 
-Download the latest `app-release.apk` from the GitHub releases page, open it on the phone and
+Download the latest `.apk` from the GitHub releases page, open it on the phone and
 allow installing from that source when asked. Then:
 
 1. Open **Top Apps**, tap **Grant usage access**, enable it for Top Apps, go back.
