@@ -2,7 +2,7 @@
 
 A home screen widget for Android that shows your most-used apps as an icon grid: the
 "frequently used" row from the Pixel Launcher, for launchers that do not have one (Nova,
-Lawnchair, ...). Kotlin, Jetpack Glance widget, Compose settings screen. English and German.
+Lawnchair, ...). English and German.
 
 - Ranks apps by foreground time and launch count over the last 1, 7 or 14 days.
 - Resize the widget; the columns and rows that fit decide how many icons show.
@@ -29,6 +29,10 @@ allow installing from that source when asked. Then:
 Requires Android 13 or newer.
 
 ## Build
+
+The app is written in Kotlin. The widget is built with Jetpack Glance, Google's framework for
+home screen widgets, and the settings screen with Jetpack Compose, Google's framework for app
+screens.
 
 Requirements: JDK 17+ and the Android SDK with platform `android-37.0`. Android Studio is not
 needed; its bundled JDK works fine if you have it.
