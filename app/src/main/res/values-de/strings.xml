@@ -51,7 +51,7 @@
     <string name="refresh_now">Jetzt aktualisieren</string>
     <string name="refreshing">Aktualisiere…</string>
     <string name="not_refreshed">Noch nicht aktualisiert</string>
-    <string name="last_refreshed">Zuletzt aktualisiert %s</string>
+    <string name="last_refreshed">Zuletzt aktualisiert: %s</string>
 
     <!-- App picker -->
     <string name="done">Fertig</string>
