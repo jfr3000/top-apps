@@ -18,7 +18,8 @@ stored in the app's private storage only.
 ## Install
 
 Download the latest `.apk` from the GitHub releases page, open it on the phone and
-allow installing from that source when asked. Then:
+allow installing from that source when asked. For automatic updates, add this repository's URL
+to [Obtainium](https://github.com/ImranR98/Obtainium); it installs every new release. Then:
 
 1. Open **Top Apps**, tap **Grant usage access**, enable it for Top Apps, go back.
 2. Long-press the home screen > Widgets > **Top Apps** and drop it (default 5x2). Resize it to
