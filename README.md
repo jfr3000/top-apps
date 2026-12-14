@@ -43,7 +43,7 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 The APK lands in `app/build/outputs/apk/debug/app-debug.apk`. Install it with
 `$ANDROID_HOME/platform-tools/adb install -r <apk>`. For a quick test without the system
 settings screen, usage access can also be granted with
-`adb shell appops set dev.julia.topapps GET_USAGE_STATS allow`.
+`adb shell appops set io.github.jfr3000.topapps GET_USAGE_STATS allow`.
 
 ## Release
 

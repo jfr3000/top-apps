@@ -12,11 +12,11 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "dev.julia.topapps"
+    namespace = "io.github.jfr3000.topapps"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.julia.topapps"
+        applicationId = "io.github.jfr3000.topapps"
         minSdk = 33
         targetSdk = 37
         versionCode = 1

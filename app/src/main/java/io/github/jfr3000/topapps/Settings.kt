@@ -1,4 +1,4 @@
-package dev.julia.topapps
+package io.github.jfr3000.topapps
 
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
